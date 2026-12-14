@@ -194,6 +194,74 @@ source .venv/bin/activate
 python -m uvicorn app.main:app --reload
 ```
 
+## Automated Backend Testing
+
+FinTrack uses pytest and FastAPI TestClient to validate backend API functionality.
+
+Tests execute directly against the FastAPI application without requiring a running Uvicorn server.
+
+### Testing Technologies
+
+- pytest: Test execution and assertions
+- FastAPI TestClient: In-process API testing
+- HTTPX: HTTP client library
+- pytest-cov: Code coverage reporting
+
+### Test Architecture
+
+- `backend/tests/test_main.py`: API endpoint tests
+- `backend/tests/conftest.py`: Reusable test client fixtures
+- `backend/pytest.ini`: Test discovery and execution configuration
+
+### Current Test Scenarios
+
+| Scenario | Method | Endpoint | Expected Status |
+|---|---|---|---|
+| Root endpoint | GET | `/` | 200 |
+| Health check | GET | `/health` | 200 |
+| Invalid endpoint | GET | `/invalid` | 404 |
+| Unsupported HTTP method | POST | `/health` | 405 |
+
+### Running Tests
+
+From the repository root:
+
+```bash
+cd backend
+source .venv/bin/activate
+python -m pytest
+```
+
+### Code Coverage
+
+Generate a terminal coverage report:
+
+```bash
+python -m pytest --cov=app --cov-report=term-missing
+```
+
+Generate an HTML coverage report:
+
+```bash
+python -m pytest --cov=app --cov-report=html
+```
+
+Open the HTML report on macOS:
+
+```bash
+open htmlcov/index.html
+```
+
+### Testing Practices
+
+- Positive and negative API testing
+- HTTP status code validation
+- JSON response validation
+- Reusable function-scoped fixtures
+- Automated test discovery
+- Code coverage reporting
+
+
 ### Incorrect Python Interpreter in VS Code
 
 1. Open the Command Palette.
